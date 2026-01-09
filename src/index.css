@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap');
+
+:root {
+  --color-gray-main: #CDCDCD;
+  --color-gray-active: #BDBDBD;
+  --color-gray-hover: #E3E3E3;
+  --color-button-bg: #FFCE22;
+  --color-button-hover: #FFD84D;
+  --color-text: #1F2128;
+  --color-white: #FFFFFF;
+  --border-radius-sm: 4px;
+  --border-radius-md: 6px;
+
+  font-family: 'Montserrat', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light;
+  color: var(--color-text);
+  background-color: #f5f5f5;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  justify-content: center;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+}
+
+button {
+  font-family: 'Montserrat', sans-serif;
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
