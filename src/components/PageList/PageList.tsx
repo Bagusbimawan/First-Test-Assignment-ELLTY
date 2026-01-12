@@ -14,6 +14,8 @@ const INITIAL_PAGES: Page[] = [
     { id: "2", name: "Page 2", checked: false },
     { id: "3", name: "Page 3", checked: false },
     { id: "4", name: "Page 4", checked: false },
+    { id: "5", name: "Page 5", checked: false },
+    { id: "6", name: "Page 6", checked: false },
 ];
 
 const PageList = () => {
@@ -21,7 +23,9 @@ const PageList = () => {
     const [allChecked, setAllChecked] = useState(false);
 
     useEffect(() => {
-        // Check if all pages are checked to update "All pages" state
+        // Only check if all are checked to set strict "All" state
+        // Requirement: "if all individual pages are selected, the 'All pages' checkbox must become checked"
+        // Implication: If NOT all are selected, it is Unchecked (no indeterminate dash).
         const all = pages.every((page) => page.checked);
         setAllChecked(all);
     }, [pages]);
@@ -42,12 +46,11 @@ const PageList = () => {
 
     const handleDone = () => {
         console.log("Selected pages:", pages.filter((p) => p.checked));
-        alert("Done! Check console for selected pages.");
     };
 
     return (
         <div className="page-list-container">
-            <div className="page-list-item all-pages-item">
+            <div className="page-list-item all-pages-item" onClick={handleAllChange}>
                 <span className="label-text">All pages</span>
                 <Checkbox
                     checked={allChecked}
@@ -60,7 +63,11 @@ const PageList = () => {
 
             <div className="page-list-scroll">
                 {pages.map((page) => (
-                    <div key={page.id} className="page-list-item">
+                    <div
+                        key={page.id}
+                        className="page-list-item"
+                        onClick={() => handlePageChange(page.id)}
+                    >
                         <span className="label-text">{page.name}</span>
                         <Checkbox
                             checked={page.checked}

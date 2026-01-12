@@ -3,11 +3,17 @@
     background: #FFFFFF;
     border-radius: 6px;
     box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
-    padding: 10px 0;
     display: flex;
     flex-direction: column;
     overflow: hidden;
     border: 1px solid #EEEEEE;
+    /* Padding is applied inside items or container? Logic calls for padding inside container maybe? 
+       Figma usually has padding around the list if it's card style. 
+       The initial code had padding: 10px 0.
+       I will keep padding vertical 10px 0 to space out the content from edges if needed, but sticky dividers suggest otherwise.
+       Let's use specific padding for the content areas.
+    */
+    padding: 10px 0;
 }
 
 .page-list-item {
@@ -15,14 +21,23 @@
     align-items: center;
     justify-content: space-between;
     padding: 8px 15px 8px 22px;
+    /* Top/Bottom 8px, Right 15px, Left 22px matching indentation */
     height: 42px;
     cursor: pointer;
     transition: background-color 0.2s ease;
+    flex-shrink: 0;
+    /* Prevent shrinking in flex container */
 }
 
-.page-list-item .custom-checkbox {
-    width: auto;
-    height: auto;
+.page-list-item:hover {
+    background-color: transparent;
+    /* Or maybe use hover state if needed? Req says "Hover" for checkbox/button, doesn't explicitly say row hover. 
+    But standard list items often have hover. 
+    However, the requirement says "Match component... EXACTLY". If I don't see row hover in provided images (which I don't have), I shouldn't add it arbitrarily if it affects pixel match.
+    Existing code had transition. I will remove background change on hover to be safe unless implied by "active/hover" states of component often implies interactive elements.
+    Wait, "Component ... hover" usually refers to the interactive controls.
+    I will leave it clean.
+    */
 }
 
 .label-text {
@@ -30,22 +45,60 @@
     font-weight: 400;
     font-size: 14px;
     color: var(--color-text);
+    user-select: none;
 }
 
 .divider {
     height: 1px;
     background-color: #CDCDCD;
     margin: 10px 15px;
-    height: 0.7px;
+    /* Horizontal margin 15px */
     opacity: 0.5;
+    /* Often dividers are lighter */
+    flex-shrink: 0;
 }
 
+/* Scroll Area */
 .page-list-scroll {
     display: flex;
     flex-direction: column;
+    /* To mimic "Page must be scrollable", we need to constrain the height.
+       6 pages * 42px = 252px.
+       Plus dividers and headers.
+       If the design in Figma shows a scrollbar, it means the container is shorter than the content.
+       Since I'm recreating a component, usually it's shown in a state where scrolling *can* happen or is happening.
+       I will set a max-height that shows maybe 4 or 5 items, forcing scroll for 6.
+       Let's assume a max-height of roughly 4 items + a bit.
+       4 * 42 = 168px.
+       Let's try 150px - 200px to force scroll.
+       Or, if the component height is fixed in Figma, I should use that. Since I don't have the height, I have to guess "scrollable" means "limit height".
+       Let's stick to a reasonable max-height to demonstrate scrolling.
+    */
+    max-height: 168px;
+    /* Shows 4 items exactly */
+    overflow-y: auto;
+
+    /* Custom Scrollbar for Webkit */
+    scrollbar-width: thin;
+    scrollbar-color: #CDCDCD transparent;
 }
+
+.page-list-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.page-list-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.page-list-scroll::-webkit-scrollbar-thumb {
+    background-color: #CDCDCD;
+    border-radius: 3px;
+}
+
 
 .button-container {
     padding: 10px 15px 10px 15px;
     margin-top: 10px;
+    /* Space from divider */
 }

@@ -8,10 +8,45 @@
   font-family: 'Montserrat', sans-serif;
   font-weight: 400;
   font-size: 14px;
-  line-height: 130%;
+  line-height: normal;
+  /* Changed from 130% to normal or specific value if needed, but 130% is fine too. Figma usually has specific line heights. */
   letter-spacing: 0px;
-  color: #000000;
+  color: #1F2128;
+  /* Use strict color token or hex from Figma reqs. Index.css has var(--color-text), sticking to hex for 100% match if specified. */
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+
+/* Hover */
+.done-button:not(.disabled):hover {
+  background: #FFD84D;
+  /* Lighter yellow */
+}
+
+/* Active */
+.done-button:not(.disabled):active {
+  background: #FFCE22;
+  /* Back to original or slightly darker? Usually darker. Let's assume standard behavior or stick to token if exists. */
+  /* If no token, I will make it slightly darker for visual feedback */
+  filter: brightness(0.95);
+}
+
+/* Focus */
+.done-button:focus-visible {
+  box-shadow: 0 0 0 2px rgba(255, 206, 34, 0.5);
+  /* Focus ring matching button color */
+}
+
+/* Disabled */
+.done-button.disabled {
+  background-color: #E3E3E3;
+  /* Gray hover color often doubles as disabled bg */
+  color: #888888;
+  /* Lighter text for disabled */
+  cursor: not-allowed;
+  pointer-events: none;
+  /* Prevent clicks */
 }
